@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - لوفينج هومز</title>
+    <style>
+        /* ----- الألوان والهوية ----- */
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #fff0f5;
+            --deep-purple: #660033;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ----- بطاقة تسجيل الدخول ----- */
+        .login-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-card h2 {
+            color: var(--deep-purple);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-card p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* ----- مدخلات النموذج ----- */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-pink);
+            background: #fff9fb;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: var(--deep-purple);
+            transform: scale(1.02);
+        }
+
+        .extra-links {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .extra-links a {
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ----- روابط التواصل الاجتماعي ----- */
+        .social-login {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .social-login span {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-instagram {
+            background: #f0f0f0;
+            color: #e1306c;
+        }
+
+        .btn-instagram:hover {
+            background: #e1306c;
+            color: white;
+        }
+
+        .btn-facebook {
+            background: #f0f0f0;
+            color: #1877f2;
+        }
+
+        .btn-facebook:hover {
+            background: #1877f2;
+            color: white;
+        }
+
+        /* ----- زر الرجوع ----- */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<a href="index.html" class="back-home">← العودة للرئيسية</a>
+
+<div class="login-card">
+    <h2>مرحباً بك مجدداً 🐾</h2>
+    <p>سجل دخولك لمتابعة مواعيد أليفك</p>
+
+    <form onsubmit="event.preventDefault(); alert('مرحباً بك في لوفينج هومز!');">
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" placeholder="example@mail.com" required>
+        </div>
+        <div class="form-group">
+            <label>كلمة السر</label>
+            <input type="password" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="login-btn">دخول</button>
+    </form>
+
+    <div class="extra-links">
+        <a href="#">نسيت كلمة السر؟</a> | <a href="#">إنشاء حساب جديد</a>
+    </div>
+
+    <div class="social-login">
+        <span>أو تابعنا عبر منصاتنا</span>
+        <div class="social-icons">
+            <a href="https://instagram.com/lovinghomes" target="_blank" class="social-btn btn-instagram">
+                📸 إنستغرام
+            </a>
+            <a href="https://facebook.com/lovinghomes" target="_blank" class="social-btn btn-facebook">
+                🔵 فيسبوك
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - LOVING HOMES</title>
+    <style>
+        /* ----- الأساسيات ----- */
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #ffe6f0;
+            --deep-purple: #660033;
+            --white: #ffffff;
+            --base-font-size: 16px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: #333;
+            font-size: var(--base-font-size);
+            transition: background 0.3s;
+        }
+
+        /* ----- شريط أدوات الوصول (جديد) ----- */
+        .accessibility-bar {
+            background: var(--deep-purple);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1100;
+        }
+
+        .acc-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .acc-btn:hover { background: var(--dark-pink); }
+
+        /* ----- الهيدر والقائمة الجانبية ----- */
+        header {
+            background: var(--primary-pink);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 26px; font-weight: 800; color: white; font-family: 'Arial Black', sans-serif; }
+
+        .side-nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 2000; transition: 0.4s; padding-top: 60px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+        .side-nav.active { right: 0; }
+        .side-nav a { display: block; padding: 15px 25px; color: #333; text-decoration: none; border-bottom: 1px solid #f9f9f9; }
+        .close-nav { position: absolute; top: 20px; left: 20px; font-size: 30px; cursor: pointer; }
+
+        /* ----- عنوان الصفحة ----- */
+        .page-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .page-header h1 { font-size: 2.5rem; margin: 0; }
+
+        /* ----- شبكة التقييمات ----- */
+        .reviews-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 51, 153, 0.05);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #fceef5;
+        }
+        .review-card:hover { transform: translateY(-10px); }
+
+        .client-img { width: 90px; height: 90px; border-radius: 50%; border: 4px solid var(--primary-pink); object-fit: cover; margin-bottom: 15px; }
+        .stars { color: #ffcc00; margin-bottom: 15px; font-size: 1.2rem; }
+        .review-text { font-style: italic; color: #555; line-height: 1.7; margin-bottom: 20px; }
+        .client-name { font-weight: bold; color: var(--dark-pink); margin: 0; }
+
+        /* دعم اللغة الإنجليزية */
+        body.en { direction: ltr; }
+        body.en .side-nav { right: auto; left: -300px; }
+        body.en .side-nav.active { left: 0; }
+
+        footer { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body dir="rtl">
+
+<div class="accessibility-bar">
+    <button class="acc-btn" onclick="toggleSpeech()" id="speechBtn">🔊 قارئ الشاشة: إيقاف</button>
+    <button class="acc-btn" onclick="changeFontSize(2)">➕ تكبير الخط</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)">➖ تصغير الخط</button>
+    <button class="acc-btn" onclick="toggleLanguage()" id="langBtn">🌐 English</button>
+</div>
+
+<div class="side-nav" id="sideNav">
+    <span class="close-nav" onclick="toggleNav()">&times;</span>
+    <a href="index.html" class="nav-link">🏠 الرئيسية</a>
+    <a href="reviews.html" style="color:var(--dark-pink); font-weight:bold;" class="nav-link">⭐ التقييمات</a>
+    <a href="contact.html" class="nav-link">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo">LOVING HOMES</div>
+    <div style="cursor:pointer; color:white; font-size:20px;" onclick="toggleNav()">☰</div>
+</header>
+
+<section class="page-header">
+    <h1 id="pageTitle">ماذا يقول أصدقاؤنا؟ 💬</h1>
+    <p id="pageSubTitle">آراء عملائنا وعائلات الكلاب السعيدة التي زارتنا</p>
+</section>
+
+<section class="reviews-container">
+    <div class="review-card">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Sarah" class="client-img">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"كلبي "روكي" كان في قمة السعادة! الطاقم هنا رائع جداً وودود، شعرت بالأمان التام."</p>
+        <h4 class="client-name">- سارة محمد</h4>
+    </div>
+
+    <div class="review-card">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80" alt="Ahmed" class="client-img">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"خدمة احترافية وبيئة نظيفة جداً. أعجبني اهتمامهم بالتفاصيل الصغيرة."</p>
+        <h4 class="client-name">- أحمد القحطاني</h4>
+    </div>
+</section>
+
+<footer>
+    <p id="footerText">© 2026 LOVING HOMES Dog Care. All rights reserved.</p>
+</footer>
+
+<script>
+    // 1. التحكم في حجم الخط
+    let currentFontSize = 16;
+    function changeFontSize(step) {
+        currentFontSize += step;
+        if (currentFontSize < 12) currentFontSize = 12;
+        if (currentFontSize > 24) currentFontSize = 24;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+
+    // 2. قارئ الشاشة الصوتي
+    let isSpeaking = false;
+    const synth = window.speechSynthesis;
+
+    function toggleSpeech() {
+        const btn = document.getElementById('speechBtn');
+        if (!isSpeaking) {
+            isSpeaking = true;
+            btn.innerText = "🔇 إيقاف القارئ";
+            btn.style.background = "#ff3399";
+            document.body.addEventListener('click', speakText);
+        } else {
+            isSpeaking = false;
+            synth.cancel();
+            btn.innerText = "🔊 قارئ الشاشة: إيقاف";
+            btn.style.background = "rgba(255, 255, 255, 0.1)";
+            document.body.removeEventListener('click', speakText);
+        }
+    }
+
+    function speakText(e) {
+        if (!isSpeaking) return;
+        synth.cancel();
+        const text = e.target.innerText;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = document.body.classList.contains('en') ? 'en-US' : 'ar-SA';
+        synth.speak(utterance);
+    }
+
+    // 3. تغيير اللغة
+    function toggleLanguage() {
+        const body = document.body;
+        const langBtn = document.getElementById('langBtn');
+        
+        if (body.dir === "rtl") {
+            body.dir = "ltr";
+            body.classList.add('en');
+            langBtn.innerText = "🌐 العربية";
+            document.getElementById('pageTitle').innerText = "What do our friends say? 💬";
+            document.getElementById('pageSubTitle').innerText = "Reviews from our happy dog families";
+        } else {
+            body.dir = "rtl";
+            body.classList.remove('en');
+            langBtn.innerText = "🌐 English";
+            document.getElementById('pageTitle').innerText = "ماذا يقول أصدقاؤنا؟ 💬";
+            document.getElementById('pageSubTitle').innerText = "آراء عملائنا وعائلات الكلاب السعيدة التي زارتنا";
+        }
+    }
+
+    function toggleNav() { document.getElementById('sideNav').classList.toggle('active'); }
+</script>
+
+</body>
+</html>

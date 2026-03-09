@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes - Luxury Dog Care</title>
+    <style>
+        /* ----- المتغيرات والأساسيات ----- */
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #ffe6f0;
+            --dark-bg: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: #333;
+            transition: 0.3s;
+            font-size: 16px; /* الحجم الافتراضي */
+        }
+
+        body.dark {
+            background-color: var(--dark-bg);
+            color: #eee;
+        }
+
+        /* ----- الهيدر المطور ----- */
+        header {
+            background-color: var(--primary-pink);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark header { background-color: #333; }
+
+        .logo { 
+            font-size: 26px; 
+            font-weight: 800; 
+            color: white; 
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .header-controls { display: flex; align-items: center; gap: 10px; }
+
+        /* أزرار الوصول الجديدة */
+        .control-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .control-btn:hover { background: var(--dark-pink); }
+
+        /* زر القائمة */
+        .menu-trigger {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px;
+        }
+
+        .menu-trigger span {
+            width: 6px; height: 6px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        /* ----- القائمة الجانبية ----- */
+        .side-nav {
+            position: fixed; top: 0; right: -300px;
+            width: 280px; height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            z-index: 2000;
+            transition: 0.4s ease-in-out;
+            padding-top: 60px;
+        }
+
+        body.dark .side-nav { background: #222; }
+        .side-nav.active { right: 0; }
+
+        .side-nav a {
+            display: block; padding: 15px 25px;
+            color: #333; text-decoration: none;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 18px;
+        }
+
+        body.dark .side-nav a { color: #eee; border-bottom-color: #333; }
+        .side-nav a:hover { background: var(--light-bg); color: var(--dark-pink); }
+
+        .close-nav { position: absolute; top: 20px; left: 20px; font-size: 30px; cursor: pointer; }
+
+        /* ----- الهيرو والترحيب ----- */
+        .hero { 
+            text-align: center; padding: 100px 20px; 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1350&q=80') center/cover; 
+            color: white; 
+        }
+
+        .welcome-section {
+            max-width: 800px; margin: 40px auto; padding: 30px;
+            background: white; border-radius: 30px;
+            text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        body.dark .welcome-section { background: #222; }
+        .welcome-section h2 { color: var(--dark-pink); }
+
+        /* ----- المساعد الذكي ----- */
+        .ai-assistant { position: fixed; bottom: 25px; right: 25px; z-index: 3000; }
+        .ai-btn {
+            width: 60px; height: 60px; background: var(--dark-pink);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 28px;
+            cursor: pointer; box-shadow: 0 8px 20px rgba(255, 51, 153, 0.4);
+        }
+
+        .chat-window {
+            position: absolute; bottom: 80px; right: 0;
+            width: 300px; height: 400px; background: white;
+            border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none; flex-direction: column; overflow: hidden;
+        }
+        
+        body.dark .chat-window { background: #222; }
+        .chat-header { background: var(--dark-pink); color: white; padding: 15px; font-weight: bold; }
+        .chat-content { flex: 1; padding: 15px; overflow-y: auto; font-size: 14px; }
+        .chat-input { display: flex; border-top: 1px solid #eee; padding: 5px; }
+        .chat-input input { flex: 1; border: none; padding: 10px; outline: none; background: transparent; color: inherit; }
+        .chat-input button { background: var(--dark-pink); color: white; border: none; padding: 0 15px; border-radius: 8px; cursor: pointer; }
+
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 20px auto; padding: 20px; }
+        .feature { background: white; padding: 20px; border-radius: 20px; text-align: center; }
+        body.dark .feature { background: #222; }
+    </style>
+</head>
+<body>
+
+<div class="side-nav" id="sideNav">
+    <span class="close-nav" onclick="toggleNav()">&times;</span>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="gallery.html">🖼️ المعرض</a>
+    <a href="pricing.html">💰 الأسعار</a>
+    <a href="booking.html">📅 الحجز</a>
+    <a href="video.html">📹 الفيديوهات</a>
+    <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo">LOVING HOMES</div>
+    <div class="header-controls">
+        <button class="control-btn" onclick="speakText()" title="قارئ الشاشة">🔊</button>
+        <button class="control-btn" onclick="changeFontSize(2)" title="تكبير">A+</button>
+        <button class="control-btn" onclick="changeFontSize(-2)" title="تصغير">A-</button>
+        <button class="control-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+        <button class="control-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+        
+        <div class="menu-trigger" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1 id="heroTitle">حيث يلتقي الحب بالرعاية</h1>
+    <p id="heroSub">بيت ثانٍ لأصدقائك الأوفياء</p>
+</section>
+
+<section class="welcome-section" id="readableContent">
+    <h2 id="welcomeTitle">مرحباً بكم في لوفينج هومز ✨</h2>
+    <p id="welcomeDesc">
+        نحن نؤمن بأن الكلاب ليست مجرد حيوانات أليفة، بل هي أفراد من العائلة. في <b>Loving Homes</b>، نقدم تجربة رعاية فاخرة تدمج بين الأمان والحب.
+    </p>
+</section>
+
+<section class="features">
+    <div class="feature"><h3>آمن ومريح 🏡</h3><p>بيئة مراقبة ومجهزة بالكامل.</p></div>
+    <div class="feature"><h3>رعاية طبية 👩‍⚕️</h3><p>فحص دوري واهتمام غذائي.</p></div>
+    <div class="feature"><h3>أنشطة 🎾</h3><p>ألعاب لتطوير مهارات الكلب.</p></div>
+</section>
+
+<div class="ai-assistant">
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">سراج - المساعد الذكي ✨</div>
+        <div class="chat-content" id="chatContent">
+            <div style="background:#f1f1f1; padding:10px; border-radius:10px; color:#333;">
+                مرحباً! أنا سراج. كيف يمكنني مساعدتك في لوفينج هومز؟ 🐾
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="اسألني أي شيء...">
+            <button onclick="sendMessage()">إرسال</button>
+        </div>
+    </div>
+    <div class="ai-btn" onclick="toggleChat()">🤖</div>
+</div>
+
+<footer style="text-align: center; padding: 20px; opacity: 0.6;">
+    &copy; 2026 LOVING HOMES Dog Care.
+</footer>
+
+<script>
+    // 1. فتح وإغلاق القائمة
+    function toggleNav() { document.getElementById('sideNav').classList.toggle('active'); }
+
+    // 2. تغيير الوضع (ليلي/نهاري)
+    function toggleTheme() {
+        document.body.classList.toggle('dark');
+        const btn = document.getElementById('themeBtn');
+        btn.textContent = document.body.classList.contains('dark') ? '🌸 Light' : '🌙 Dark';
+    }
+
+    // 3. تكبير وتصغير الخط
+    let currentFS = 16;
+    function changeFontSize(n) {
+        currentFS += n;
+        if(currentFS >= 12 && currentFS <= 28) {
+            document.body.style.fontSize = currentFS + 'px';
+        }
+    }
+
+    // 4. قارئ الشاشة الصوتي
+    function speakText() {
+        const text = document.getElementById('readableContent').innerText;
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = (document.documentElement.lang === 'ar') ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(msg);
+    }
+
+    // 5. تغيير اللغة (عربي/إنجليزي)
+    function toggleLanguage() {
+        const html = document.documentElement;
+        const btn = document.getElementById('langBtn');
+        if(html.lang === 'ar') {
+            html.lang = 'en'; html.dir = 'ltr'; btn.textContent = 'العربية';
+            document.getElementById('heroTitle').textContent = "Where Love Meets Care";
+            document.getElementById('welcomeTitle').textContent = "Welcome to Loving Homes ✨";
+        } else {
+            html.lang = 'ar'; html.dir = 'rtl'; btn.textContent = 'English';
+            document.getElementById('heroTitle').textContent = "حيث يلتقي الحب بالرعاية";
+            document.getElementById('welcomeTitle').textContent = "مرحباً بكم في لوفينج هومز ✨";
+        }
+    }
+
+    // 6. المساعد الذكي
+    function toggleChat() {
+        const chat = document.getElementById('chatWindow');
+        chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('userInput');
+        const content = document.getElementById('chatContent');
+        if (input.value.trim() !== "") {
+            content.innerHTML += `<div style="text-align:left; margin:5px; color:var(--dark-pink)"><b>أنت:</b> ${input.value}</div>`;
+            setTimeout(() => {
+                content.innerHTML += `<div style="text-align:right; margin:5px;"><b>سراج:</b> أسعارنا بالدينار الأردني تبدأ من 50 دينار! 🐾</div>`;
+                content.scrollTop = content.scrollHeight;
+            }, 500);
+            input.value = "";
+        }
+    }
+</script>
+
+</body>
+</html>

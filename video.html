@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فيديوهات وبودكاست - لوفينج هومز للكلاب</title>
+    <style>
+        /* ----- الهوية البصرية ----- */
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #ffe6f0;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+        }
+
+        /* ----- الهيدر والقائمة الجانبية ----- */
+        header {
+            background: var(--primary-pink);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 26px; font-weight: 800; color: white; font-family: 'Arial Black', sans-serif; }
+
+        .menu-trigger { cursor: pointer; display: flex; flex-direction: column; gap: 4px; padding: 10px; }
+        .menu-trigger span { width: 6px; height: 6px; background: white; border-radius: 50%; }
+
+        .side-nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 2000; transition: 0.4s; padding-top: 60px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+        .side-nav.active { right: 0; }
+        .side-nav a { display: block; padding: 15px 25px; color: #333; text-decoration: none; border-bottom: 1px solid #f9f9f9; }
+        .close-nav { position: absolute; top: 20px; left: 20px; font-size: 30px; cursor: pointer; }
+
+        /* ----- تصميم محتوى الفيديو والبودكاست ----- */
+        .page-header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .main-section {
+            max-width: 1100px;
+            margin: -50px auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 51, 153, 0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: #660033;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-right: 5px solid var(--dark-pink);
+            background: #fff9fb;
+            text-align: right;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .video-player-box video {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 4px solid var(--primary-pink);
+        }
+
+        .video-playlist {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .playlist-item {
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            padding: 10px;
+            border-radius: 15px;
+            display: flex;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: right;
+        }
+
+        .playlist-item:hover { background: var(--light-bg); border-color: var(--primary-pink); }
+        .playlist-item video { width: 100px; height: 60px; border-radius: 10px; object-fit: cover; }
+        .playlist-item h4 { margin: 0; font-size: 14px; color: var(--dark-pink); }
+
+        /* ----- قسم البودكاست المضاف ----- */
+        .podcast-section {
+            background: #fff9fb;
+            border: 2px dashed var(--primary-pink);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .podcast-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--dark-pink);
+        }
+
+        audio {
+            width: 100%;
+            height: 45px;
+            margin: 15px 0;
+        }
+
+        .encouragement-text {
+            font-style: italic;
+            color: #880e4f;
+            font-size: 16px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* ----- نظام المساعد الذكي ----- */
+        .ai-assistant { position: fixed; bottom: 25px; right: 25px; z-index: 3000; }
+        
+        .ai-btn {
+            width: 65px; height: 65px; background: var(--dark-pink);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 32px;
+            cursor: pointer; box-shadow: 0 8px 25px rgba(255, 51, 153, 0.4);
+            transition: 0.3s;
+        }
+
+        .chat-window {
+            position: absolute; bottom: 80px; right: 0;
+            width: 300px; height: 400px; background: white;
+            border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            display: none; flex-direction: column; overflow: hidden;
+            border: 1px solid #ffdaed;
+        }
+
+        .chat-header { background: var(--dark-pink); color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .chat-content { flex: 1; padding: 15px; overflow-y: auto; background: #fff9fb; display: flex; flex-direction: column; gap: 10px; }
+        
+        .msg { padding: 8px 12px; border-radius: 15px; max-width: 85%; font-size: 13px; line-height: 1.4; }
+        .msg.bot { background: #eee; align-self: flex-start; border-bottom-right-radius: 2px; }
+        .msg.user { background: var(--dark-pink); color: white; align-self: flex-end; border-bottom-left-radius: 2px; }
+
+        .chat-input { display: flex; padding: 10px; border-top: 1px solid #eee; background: white; }
+        .chat-input input { border: none; padding: 8px; flex: 1; outline: none; }
+        .chat-input button { background: none; border: none; color: var(--dark-pink); font-weight: bold; cursor: pointer; }
+
+        footer { text-align: center; padding: 40px; color: #888; background: #fff; margin-top: 50px; }
+
+        @media (max-width: 900px) {
+            .video-grid { grid-template-columns: 1fr; }
+            .chat-window { width: 260px; right: -20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="side-nav" id="sideNav">
+    <span class="close-nav" onclick="toggleNav()">&times;</span>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="gallery.html">🖼️ المعرض</a>
+    <a href="services.html">🛠️ الخدمات</a>
+    <a href="booking.html">📅 الحجوزات</a>
+    <a href="reviews.html">⭐ التقييمات</a>
+    <a href="video.html" style="color:var(--dark-pink); font-weight:bold;">📹 الفيديو والبودكاست</a>
+    <a href="about.html">📖 من نحن</a>
+    <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo">LOVING HOMES</div>
+    <div class="menu-trigger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<section class="page-header">
+    <h1>مكتبة الوسائط 🐾</h1>
+    <p>استمتع بمشاهدة واسماع قصص السعادة من قلب لوفينج هومز</p>
+</section>
+
+<div class="main-section">
+    <div class="content-card">
+        <div class="intro-text">
+            مرحبًا بكم في لوفينج هومز. هنا نوفر الرعاية الكاملة، من اللعب النشط إلى النوم الهادئ. شاهد فيديوهاتنا واستمع إلى البودكاست الخاص بنا لتتعرف أكثر على عالمنا المليء بالحب.
+        </div>
+
+        <div class="video-grid">
+            <div class="video-player-box">
+                <video id="mainPlayer" controls poster="images/video-thumb.jpg">
+                    <source src="video/dod_care.mp4" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+                <h3 id="videoTitle" style="color: var(--dark-pink); margin-top: 15px;">الفيديو الرئيسي: رعاية الكلاب</h3>
+            </div>
+
+            <div class="video-playlist">
+                <div class="playlist-item" onclick="changeVideo('video/dod_care.mp4', 'رعاية شاملة يومية')">
+                    <video muted><source src="video/dod_care.mp4"></video>
+                    <div>
+                        <h4>رعاية شاملة</h4>
+                        <small>02:30 دقيقة</small>
+                    </div>
+                </div>
+                <div class="playlist-item" onclick="changeVideo('video/dog_care2.mp4', 'وقت اللعب والنشاط')">
+                    <video muted><source src="video/dog_care2.mp4"></video>
+                    <div>
+                        <h4>وقت اللعب</h4>
+                        <small>01:45 دقيقة</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="podcast-section">
+            <div class="podcast-header">
+                <span style="font-size: 24px;">🎙️</span>
+                <h3 style="margin: 0;">بودكاست: لغة الوفاء</h3>
+            </div>
+            <audio controls>
+                <source src="sounds/bodc.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل ملفات الصوت.
+            </audio>
+            <div class="encouragement-text">
+                "أغمض عينيك واستمع إلى دقات قلوب أصدقائنا الأوفياء.. رحلة صوتية تأخذك إلى عالم مليء بالحب والرعاية التي يستحقها كلبك."
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ai-assistant">
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span>مساعد لوفينج هومز الذكي ✨</span>
+            <span style="cursor:pointer" onclick="toggleChat()">×</span>
+        </div>
+        <div class="chat-content" id="chatBox">
+            <div class="msg bot">مرحباً بك! هل استمعت لبودكاست اليوم؟ إنه مليء بالمعلومات القيمة عن رعاية أليفك 🐾</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="اسألني أي شيء..." onkeypress="if(event.key==='Enter') sendChat()">
+            <button onclick="sendChat()">إرسال</button>
+        </div>
+    </div>
+    <div class="ai-btn" onclick="toggleChat()">🤖</div>
+</div>
+
+<footer>
+    &copy; 2026 لوفينج هومز للكلاب. جميع الحقوق محفوظة
+</footer>
+
+<script>
+    function toggleNav() { 
+        document.getElementById('sideNav').classList.toggle('active'); 
+    }
+
+    function changeVideo(src, title) {
+        const player = document.getElementById('mainPlayer');
+        const titleTag = document.getElementById('videoTitle');
+        player.src = src;
+        titleTag.innerText = title;
+        player.play();
+    }
+
+    function toggleChat() {
+        const chat = document.getElementById('chatWindow');
+        chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function sendChat() {
+        const input = document.getElementById('userInput');
+        const box = document.getElementById('chatBox');
+        let text = input.value.trim();
+
+        if (text) {
+            box.innerHTML += `<div class="msg user">${text}</div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            let reply = "يسعدنا اهتمامك! هل ترغب في حجز موعد لكلبك ليعيش نفس هذه الأجواء؟ 🐶";
+            if (text.includes("بودكاست")) reply = "البودكاست وسيلة رائعة لتفهم لغة كلبك بشكل أعمق، نتمنى لك استماعاً ممتعاً! 🎙️";
+            if (text.includes("فيديو")) reply = "هذه الفيديوهات توثق لحظات السعادة الحقيقية في مركزنا! 🎥";
+
+            setTimeout(() => {
+                box.innerHTML += `<div class="msg bot">${reply}</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 600);
+        }
+    }
+</script>
+
+</body>
+</html>

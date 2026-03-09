@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض السعادة - Loving Homes</title>
+    <style>
+        /* ----- المتغيرات الأساسية ----- */
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #ffe6f0;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--light-bg);
+            color: #333;
+        }
+
+        /* ----- الهيدر والقائمة ----- */
+        header {
+            background: var(--primary-pink);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 26px; font-weight: 800; color: white; }
+        
+        .side-nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 2000; transition: var(--transition);
+            padding-top: 60px; box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+        .side-nav.active { right: 0; }
+        .side-nav a { display: block; padding: 15px 25px; color: #333; text-decoration: none; border-bottom: 1px solid #f9f9f9; }
+
+        /* ----- واجهة الصفحة ----- */
+        .page-header {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(rgba(255,51,153,0.7), rgba(102,0,51,0.7)), 
+                        url('https://images.unsplash.com/photo-1548191265-cc70d3d45ba1?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        /* ----- أزرار التصنيف (Filters) ----- */
+        .filter-buttons {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--primary-pink);
+            padding: 10px 25px;
+            margin: 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--dark-pink);
+            transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--dark-pink);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 51, 153, 0.3);
+        }
+
+        /* ----- شبكة الصور ----- */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 280px;
+            cursor: zoom-in;
+            background: #eee;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white; padding: 20px; opacity: 0; transition: 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* ----- ميزة الـ Lightbox (عرض الصورة الكبيرة) ----- */
+        .lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 3000;
+            display: none; align-items: center; justify-content: center;
+        }
+        .lightbox img { max-width: 90%; max-height: 80%; border-radius: 10px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+        .close-lightbox { position: absolute; top: 30px; right: 40px; color: white; font-size: 40px; cursor: pointer; }
+
+        footer { text-align: center; padding: 40px; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+<div class="side-nav" id="sideNav">
+    <span style="position:absolute; top:20px; left:20px; font-size:30px; cursor:pointer;" onclick="toggleNav()">&times;</span>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="gallery.html">🖼️ المعرض</a>
+    <a href="services.html">🛠️ الخدمات</a>
+    <a href="booking.html">📅 الحجوزات</a>
+    <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo">LOVING HOMES</div>
+    <div style="cursor:pointer;" onclick="toggleNav()">☰ القائمة</div>
+</header>
+
+<section class="page-header">
+    <h1>معرض السعادة 🐾</h1>
+    <p>شاهد كيف يقضي أصدقاؤنا الأوفياء أوقاتهم معنا</p>
+</section>
+
+<div class="filter-buttons">
+    <button class="filter-btn active" onclick="filterGallery('all')">الكل</button>
+    <button class="filter-btn" onclick="filterGallery('play')">لعب ومرح</button>
+    <button class="filter-btn" onclick="filterGallery('sleep')">فندقة</button>
+    <button class="filter-btn" onclick="filterGallery('food')">وجبات</button>
+</div>
+
+<section class="gallery-container" id="gallery">
+    <div class="gallery-item play">
+        <img src="image/dog play.jpg" alt="لعب خارجي" onclick="openLightbox(this.src)">
+        <div class="gallery-overlay">نشاط خارجي ممتع</div>
+    </div>
+    <div class="gallery-item sleep">
+        <img src="image/Dog Relaxing.jpg" alt="استرخاء" onclick="openLightbox(this.src)">
+        <div class="gallery-overlay">نوم هادئ وآمن</div>
+    </div>
+    <div class="gallery-item food">
+        <img src="image/p2.avif" alt="طعام صحي" onclick="openLightbox(this.src)">
+        <div class="gallery-overlay">وجبات غذائية متكاملة</div>
+    </div>
+    <div class="gallery-item play">
+        <img src="image/p1.avif" alt="تدريب" onclick="openLightbox(this.src)">
+        <div class="gallery-overlay">جلسات تدريب احترافية</div>
+    </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <span class="close-lightbox">&times;</span>
+    <img id="lightboxImg" src="" alt="Preview">
+</div>
+
+<footer>
+    &copy; 2026 LOVING HOMES Dog Care. كل الحقوق محفوظة.
+</footer>
+
+<script>
+    function toggleNav() { 
+        document.getElementById('sideNav').classList.toggle('active'); 
+    }
+
+    // وظيفة تكبير الصور
+    function openLightbox(src) {
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    // وظيفة تصفية الصور (Filter)
+    function filterGallery(category) {
+        const items = document.querySelectorAll('.gallery-item');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        // تحديث حالة الأزرار
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // إظهار/إخفاء العناصر
+        items.forEach(item => {
+            if (category === 'all' || item.classList.contains(category)) {
+                item.style.display = 'block';
+                setTimeout(() => item.style.opacity = '1', 10);
+            } else {
+                item.style.opacity = '0';
+                setTimeout(() => item.style.display = 'none', 300);
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

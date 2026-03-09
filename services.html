@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا المميزة - لوفينج هومز</title>
+    <style>
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #fff0f5;
+            --deep-purple: #660033;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--light-bg);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ----- الهيدر ----- */
+        header {
+            background: var(--primary-pink);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 26px; font-weight: 800; color: white; cursor: pointer; }
+
+        /* القائمة الجانبية */
+        .side-nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 2000; transition: 0.5s;
+            padding-top: 80px; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        .side-nav.active { right: 0; }
+        .side-nav a { display: block; padding: 18px 30px; color: #444; text-decoration: none; font-weight: 600; border-bottom: 1px solid #f5f5f5; }
+        .side-nav a:hover { color: var(--dark-pink); background: var(--light-bg); }
+
+        /* ----- واجهة الصفحة ----- */
+        .page-header {
+            text-align: center;
+            padding: 100px 20px 150px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+        .page-header h1 { font-size: 42px; margin: 0; }
+
+        /* ----- حاوية الخدمات ----- */
+        .services-container {
+            max-width: 1200px;
+            margin: -60px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(255, 51, 153, 0.05);
+            transition: 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card.show { opacity: 1; transform: translateY(0); }
+        .service-card:hover { transform: translateY(-10px); background: white; box-shadow: 0 20px 50px rgba(255, 51, 153, 0.12); }
+
+        .service-icon { font-size: 55px; margin-bottom: 20px; display: block; }
+        .service-card h2 { color: var(--dark-pink); font-size: 24px; margin-bottom: 15px; }
+
+        .extra-info {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            font-size: 14px;
+            color: #777;
+            text-align: right;
+            border-top: 1px dashed #ffd1e8;
+            margin-top: 15px;
+        }
+
+        .service-card.open .extra-info { max-height: 200px; padding-top: 15px; }
+
+        .details-btn {
+            background: none;
+            border: 1px solid var(--primary-pink);
+            color: var(--dark-pink);
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .details-btn:hover { background: var(--primary-pink); color: white; }
+
+        /* جدول الأسعار السريع */
+        .pricing-table-section {
+            max-width: 900px;
+            margin: 80px auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        }
+        table { width: 100%; border-collapse: collapse; text-align: center; }
+        th { background: var(--primary-pink); color: white; padding: 15px; }
+        td { padding: 15px; border-bottom: 1px solid #eee; }
+        tr:hover { background: var(--light-bg); }
+
+        footer { background: var(--primary-pink); color: white; text-align: center; padding: 40px; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+<div class="side-nav" id="sideNav">
+    <span style="position:absolute; top:20px; left:20px; font-size:30px; cursor:pointer;" onclick="toggleNav()">×</span>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="services.html" style="color:var(--dark-pink);">🛠️ الخدمات</a>
+    <a href="booking.html">📅 الحجوزات</a>
+    <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo">LOVING HOMES</div>
+    <div style="cursor:pointer; color:white; font-size:25px;" onclick="toggleNav()">☰</div>
+</header>
+
+<section class="page-header">
+    <h1>خدماتنا المميزة ✨</h1>
+    <p>كل ما يحتاجه صديقك الأليف في مكان واحد</p>
+</section>
+
+
+
+<section class="services-container">
+    <div class="service-card">
+        <span class="service-icon">🏨</span>
+        <h2>الإقامة الفندقية</h2>
+        <p>غرف مريحة وبيئة آمنة للمبيت مع مراقبة 24/7.</p>
+        <button class="details-btn" onclick="this.parentElement.classList.toggle('open')">التفاصيل</button>
+        <div class="extra-info">
+            <ul>
+                <li>وجبات طعام فاخرة</li>
+                <li>تحديثات يومية بالصور</li>
+                <li>غرف مكيفة بالكامل</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="service-card">
+        <span class="service-icon">🛁</span>
+        <h2>الاستحمام والسبا</h2>
+        <p>تدليل كامل يشمل تنظيف الفرو، الأظافر، والآذان.</p>
+        <button class="details-btn" onclick="this.parentElement.classList.toggle('open')">التفاصيل</button>
+        <div class="extra-info">
+            <p>نستخدم شامبو طبيعي 100% مناسب لبشرة الكلاب الحساسة مع جلسات تجفيف بالهواء الدافئ.</p>
+        </div>
+    </div>
+
+    <div class="service-card">
+        <span class="service-icon">🎾</span>
+        <h2>النادي النهاري</h2>
+        <p>وقت لعب وتفاعل اجتماعي مع أصدقاء جدد.</p>
+        <button class="details-btn" onclick="this.parentElement.classList.toggle('open')">التفاصيل</button>
+        <div class="extra-info">
+            <p>بيئة مراقبة للملتقى الاجتماعي، تساعد الكلاب على التخلص من التوتر والقلق الاجتماعي.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pricing-table-section">
+    <h2 style="text-align:center; padding: 20px; color: var(--dark-pink);">مقارنة باقات الإقامة</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>الميزة</th>
+                <th>باقة الستاندرد</th>
+                <th>باقة الـ VIP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>الوجبات</td>
+                <td>مرتين يومياً</td>
+                <td>مفتوحة (حسب الطلب)</td>
+            </tr>
+            <tr>
+                <td>وقت اللعب</td>
+                <td>ساعتين</td>
+                <td>طوال اليوم</td>
+            </tr>
+            <tr>
+                <td>كاميرا خاصة</td>
+                <td>❌</td>
+                <td>✅ متاحة 24/7</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<footer>
+    <p>&copy; 2026 لوفينج هومز - رعاية فائقة لكل مخلب</p>
+</footer>
+
+<script>
+    function toggleNav() { document.getElementById('sideNav').classList.toggle('active'); }
+
+    // تأثير ظهور الكروت عند التمرير
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

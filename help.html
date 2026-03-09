@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز المساعدة - لوفينج هومز</title>
+    <style>
+        /* ----- الألوان والهوية ----- */
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #fff0f5;
+            --deep-purple: #660033;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --base-font-size: 16px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--light-bg);
+            color: #333;
+            overflow-x: hidden;
+            font-size: var(--base-font-size);
+        }
+
+        /* ----- شريط أدوات الوصول (جديد) ----- */
+        .accessibility-bar {
+            background: var(--deep-purple);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1100;
+        }
+
+        .acc-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .acc-btn:hover { background: var(--dark-pink); }
+
+        /* ----- الهيدر الموحد ----- */
+        header {
+            background: var(--primary-pink);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 26px; font-weight: 800; color: white; cursor: pointer; }
+        
+        /* القائمة الجانبية */
+        .side-nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 2000; transition: 0.5s;
+            padding-top: 80px; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        .side-nav.active { right: 0; }
+        .side-nav a { display: block; padding: 18px 30px; color: #444; text-decoration: none; font-weight: 600; border-bottom: 1px solid #f5f5f5; }
+        .close-nav { position: absolute; top: 20px; left: 20px; font-size: 35px; cursor: pointer; color: var(--dark-pink); }
+
+        /* ----- قسم البحث (Hero) ----- */
+        .help-hero {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .help-hero h1 { font-size: 2.5rem; margin-bottom: 25px; }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 20px 30px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            outline: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        /* ----- الأسئلة الشائعة ----- */
+        .faq-section {
+            max-width: 850px;
+            margin: 50px auto 100px;
+            padding: 0 20px;
+        }
+        .section-title { text-align: center; color: var(--deep-purple); margin-bottom: 40px; font-size: 2rem; }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .faq-question {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: #666;
+            line-height: 1.8;
+        }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 30px 25px; }
+
+        footer { text-align: center; padding: 50px; background: white; color: #888; border-top: 1px solid #f0f0f0; }
+
+        /* دعم اللغة الإنجليزية */
+        body.en { direction: ltr; font-family: 'Segoe UI', Arial, sans-serif; }
+        body.en .side-nav { right: auto; left: -300px; }
+        body.en .side-nav.active { left: 0; }
+    </style>
+</head>
+<body>
+
+<div class="accessibility-bar">
+    <button class="acc-btn" onclick="toggleSpeech()" id="speechBtn">🔊 قارئ الشاشة: إيقاف</button>
+    <button class="acc-btn" onclick="changeFontSize(2)">➕ تكبير الخط</button>
+    <button class="acc-btn" onclick="changeFontSize(-2)">➖ تصغير الخط</button>
+    <button class="acc-btn" onclick="toggleLanguage()" id="langBtn">🌐 English</button>
+</div>
+
+<div class="side-nav" id="sideNav">
+    <span class="close-nav" onclick="toggleNav()">×</span>
+    <a href="#" class="nav-home">🏠 الرئيسية</a>
+    <a href="#" class="nav-gallery">🖼️ المعرض</a>
+    <a href="#" class="nav-services">🛠️ الخدمات</a>
+    <a href="#" class="nav-booking">📅 الحجوزات</a>
+    <a href="#" class="nav-contact">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo" onclick="location.href='index.html'">LOVING HOMES</div>
+    <div style="cursor:pointer; color:white; font-size:24px;" onclick="toggleNav()">☰</div>
+</header>
+
+<section class="help-hero">
+    <h1 id="heroTitle">كيف يمكننا مساعدتك اليوم؟ 🐾</h1>
+    <div class="search-container">
+        <input type="text" id="helpSearch" placeholder="ابحث عن سؤال..." onkeyup="searchFaq()">
+    </div>
+</section>
+
+<section class="faq-section">
+    <h2 class="section-title" id="faqTitle">الأسئلة الأكثر تكراراً</h2>
+    
+    <div id="faqList">
+        <div class="faq-item">
+            <div class="faq-question">كيف يمكنني إلغاء أو تعديل موعد الحجز؟</div>
+            <div class="faq-answer">
+                يمكنك إلغاء الحجز قبل 24 ساعة من الموعد المحدد عبر لوحة التحكم الخاصة بك.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">ما هي الأوراق المطلوبة لاستقبال كلبي؟</div>
+            <div class="faq-answer">
+                نحتاج فقط إلى دفتر التطعيمات الخاص بالكلب للتأكد من سلامته.
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p id="footerText">© 2026 لوفينج هومز - نحن نهتم بسعادة أليفك</p>
+</footer>
+
+<script>
+    // 1. وظيفة تكبير وتصغير الخط
+    let currentFontSize = 16;
+    function changeFontSize(step) {
+        currentFontSize += step;
+        if (currentFontSize < 12) currentFontSize = 12;
+        if (currentFontSize > 24) currentFontSize = 24;
+        document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+
+    // 2. وظيفة قارئ الشاشة (Text-to-Speech)
+    let isSpeaking = false;
+    const synth = window.speechSynthesis;
+
+    function toggleSpeech() {
+        const btn = document.getElementById('speechBtn');
+        if (!isSpeaking) {
+            isSpeaking = true;
+            btn.innerText = "🔇 إيقاف القارئ";
+            btn.style.background = "#ff3399";
+            
+            // قراءة النصوص عند الضغط عليها
+            document.body.addEventListener('click', speakText);
+        } else {
+            isSpeaking = false;
+            synth.cancel();
+            btn.innerText = "🔊 قارئ الشاشة: إيقاف";
+            btn.style.background = "rgba(255, 255, 255, 0.1)";
+            document.body.removeEventListener('click', speakText);
+        }
+    }
+
+    function speakText(e) {
+        if (!isSpeaking) return;
+        synth.cancel();
+        const text = e.target.innerText;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = document.body.classList.contains('en') ? 'en-US' : 'ar-SA';
+        synth.speak(utterance);
+    }
+
+    // 3. وظيفة تغيير اللغة (تحويل بسيط للمحتوى)
+    function toggleLanguage() {
+        const body = document.body;
+        const langBtn = document.getElementById('langBtn');
+        
+        if (body.dir === "rtl") {
+            body.dir = "ltr";
+            body.classList.add('en');
+            langBtn.innerText = "🌐 العربية";
+            translateToEn();
+        } else {
+            body.dir = "rtl";
+            body.classList.remove('en');
+            langBtn.innerText = "🌐 English";
+            translateToAr();
+        }
+    }
+
+    function translateToEn() {
+        document.getElementById('heroTitle').innerText = "How can we help you today? 🐾";
+        document.getElementById('helpSearch').placeholder = "Search for a question...";
+        document.getElementById('faqTitle').innerText = "Frequently Asked Questions";
+        document.querySelector('.nav-home').innerText = "🏠 Home";
+        // يمكنك إضافة باقي الترجمات هنا بنفس الطريقة
+    }
+
+    function translateToAr() {
+        document.getElementById('heroTitle').innerText = "كيف يمكننا مساعدتك اليوم؟ 🐾";
+        document.getElementById('helpSearch').placeholder = "ابحث عن سؤال...";
+        document.getElementById('faqTitle').innerText = "الأسئلة الأكثر تكراراً";
+        document.querySelector('.nav-home').innerText = "🏠 الرئيسية";
+    }
+
+    // الأكورديون والبحث (الأساسي)
+    function toggleNav() { document.getElementById('sideNav').classList.toggle('active'); }
+    
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('faq-question')) {
+            e.target.parentElement.classList.toggle('active');
+        }
+    });
+
+    function searchFaq() {
+        const input = document.getElementById('helpSearch').value.toLowerCase();
+        const items = document.querySelectorAll('.faq-item');
+        items.forEach(item => {
+            item.style.display = item.innerText.toLowerCase().includes(input) ? "block" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

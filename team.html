@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فريق العمل - لوفينج هومز</title>
+    <style>
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #fff0f5;
+            --deep-purple: #660033;
+            --white: #ffffff;
+            --text-gray: #555;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--light-bg);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ----- الهيدر ----- */
+        header {
+            background: var(--primary-pink);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 26px; font-weight: 800; color: white; cursor: pointer; }
+
+        /* القائمة الجانبية */
+        .side-nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 2000; transition: 0.5s;
+            padding-top: 80px; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        .side-nav.active { right: 0; }
+        .side-nav a { display: block; padding: 18px 30px; color: #444; text-decoration: none; font-weight: 600; border-bottom: 1px solid #f5f5f5; }
+        .side-nav a:hover { color: var(--dark-pink); background: var(--light-bg); }
+
+        /* ----- واجهة الصفحة ----- */
+        .team-header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+        .team-header h1 { font-size: clamp(30px, 6vw, 45px); margin: 0; }
+        .team-header p { opacity: 0.9; margin-top: 15px; font-size: 1.1rem; }
+
+        /* ----- شبكة الفريق ----- */
+        .team-grid {
+            max-width: 1100px;
+            margin: -50px auto 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            border: 1px solid #ffeef6;
+            position: relative;
+        }
+        .team-card:hover { transform: translateY(-15px); box-shadow: 0 20px 50px rgba(255, 51, 153, 0.15); }
+
+        /* شارة الحالة */
+        .availability-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .team-card:hover .image-container img { transform: scale(1.1) rotate(2deg); filter: brightness(0.9); }
+
+        .info { padding: 30px; text-align: center; }
+        .info h3 { margin: 0; color: var(--deep-purple); font-size: 24px; }
+        .info .role { color: var(--dark-pink); font-weight: 700; font-size: 14px; margin-top: 8px; display: block; text-transform: uppercase; }
+        
+        /* شريط المهارات الصغير */
+        .skills-summary {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .skill-dot {
+            background: var(--light-bg);
+            color: var(--dark-pink);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .social {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .social a {
+            width: 42px; height: 42px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--dark-pink);
+            transition: 0.3s;
+            font-size: 18px;
+        }
+        .social a:hover { background: var(--dark-pink); color: white; transform: translateY(-5px); }
+
+        /* ----- قسم الوظائف ----- */
+        .jobs-cta {
+            background: white;
+            max-width: 900px;
+            margin: 80px auto 100px;
+            padding: 50px 30px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+            border: 3px dashed var(--primary-pink);
+            position: relative;
+        }
+        .jobs-cta::after {
+            content: '🐾';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--light-bg);
+            font-size: 30px;
+            padding: 10px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 18px 50px;
+            background: var(--dark-pink);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(255, 51, 153, 0.3);
+        }
+        .cta-btn:hover { background: var(--deep-purple); transform: scale(1.05); }
+
+        footer { text-align: center; padding: 40px; background: white; color: #888; border-top: 1px solid #eee; }
+
+        @media (max-width: 768px) {
+            .team-header { padding: 80px 20px 120px; }
+            .team-grid { margin-top: -80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="side-nav" id="sideNav">
+    <span style="position:absolute; top:20px; left:20px; font-size:35px; cursor:pointer; color:var(--dark-pink);" onclick="toggleNav()">×</span>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="team.html" style="color:var(--dark-pink);">🧑‍⚕️ فريق العمل</a>
+    <a href="services.html">🛠️ الخدمات</a>
+    <a href="booking.html">📅 المواعيد</a>
+    <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo">LOVING HOMES</div>
+    <div style="cursor:pointer; color:white; font-size:25px;" onclick="toggleNav()">☰</div>
+</header>
+
+<section class="team-header">
+    <h1>خلف كل ذيل سعيد.. فريق شغوف 🧑‍⚕️</h1>
+    <p>نحن لا نقدم مجرد رعاية، نحن نقدم الحب والاهتمام كأنهم أطفالنا</p>
+</section>
+
+
+
+<div class="team-grid">
+    <div class="team-card">
+        <div class="availability-tag">متاح الآن</div>
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" alt="Vet Sarah">
+        </div>
+        <div class="info">
+            <h3>د. سارة محمود</h3>
+            <span class="role">طبيبة بيطرية أولى</span>
+            <div class="skills-summary">
+                <span class="skill-dot">جراحة</span>
+                <span class="skill-dot">تغذية</span>
+                <span class="skill-dot">طب وقائي</span>
+            </div>
+            <p style="color: #666; font-size: 14px; margin-top: 15px;">خبرة 8 سنوات في رعاية السلالات الصغيرة والمتوسطة.</p>
+            <div class="social">
+                <a href="#">📩</a>
+                <a href="#">🔗</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1625492106123-0841128861c4?auto=format&fit=crop&w=600&q=80" alt="Trainer Yousef">
+        </div>
+        <div class="info">
+            <h3>كابتن يوسف</h3>
+            <span class="role">مدرب سلوك معتمد</span>
+            <div class="skills-summary">
+                <span class="skill-dot">تعديل سلوك</span>
+                <span class="skill-dot">طاعة</span>
+                <span class="skill-dot">Agility</span>
+            </div>
+            <p style="color: #666; font-size: 14px; margin-top: 15px;">يؤمن بأن التواصل هو المفتاح لعلاقة مثالية مع أليفك.</p>
+            <div class="social">
+                <a href="#">📸</a>
+                <a href="#">💬</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-card">
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&w=600&q=80" alt="Groomer Lina">
+        </div>
+        <div class="info">
+            <h3>لينا العلي</h3>
+            <span class="role">أخصائية تجميل وعناية</span>
+            <div class="skills-summary">
+                <span class="skill-dot">حلاقة</span>
+                <span class="skill-dot">سبا</span>
+                <span class="skill-dot">تقليم أظافر</span>
+            </div>
+            <p style="color: #666; font-size: 14px; margin-top: 15px;">تجعل من وقت الاستحمام تجربة استرخاء لا تُنسى للأليف.</p>
+            <div class="social">
+                <a href="#">📱</a>
+                <a href="#">📧</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="jobs-cta">
+    <h2 style="color: var(--deep-purple); font-size: 28px;">هل تحب الكلاب بقدر ما نحبها؟ 🐾</h2>
+    <p style="color: #666; font-size: 17px;">نبحث دائماً عن أشخاص يمتلكون الشغف للانضمام إلى فريق لوفينج هومز المتنامي.</p>
+    <a href="contact.html" class="cta-btn">أرسل سيرتك الذاتية</a>
+</section>
+
+<footer>
+    <p>© 2026 لوفينج هومز - الالتزام بالجودة هو شعار فريقنا</p>
+</footer>
+
+<script>
+    function toggleNav() {
+        document.getElementById('sideNav').classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>

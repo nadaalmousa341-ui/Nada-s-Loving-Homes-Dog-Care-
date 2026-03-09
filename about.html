@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - لوفينج هومز</title>
+    <style>
+        /* ----- الألوان والهوية البصرية ----- */
+        :root {
+            --primary-pink: #ff99cc;
+            --dark-pink: #ff3399;
+            --light-bg: #fff0f5;
+            --deep-purple: #660033;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--light-bg);
+            color: #333;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        /* ----- الهيدر المطور ----- */
+        header {
+            background: var(--primary-pink);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 24px; font-weight: 800; color: white; }
+
+        .header-controls { display: flex; align-items: center; gap: 10px; }
+
+        /* أزرار الوصول الجديدة */
+        .control-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .control-btn:hover { background: var(--dark-pink); }
+
+        .menu-trigger { cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+        .menu-trigger span { width: 25px; height: 3px; background: white; border-radius: 3px; }
+
+        /* ----- القائمة الجانبية ----- */
+        .side-nav {
+            position: fixed; top: 0; right: -300px; width: 280px; height: 100%;
+            background: var(--white); z-index: 2000; transition: 0.5s;
+            padding-top: 80px; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        .side-nav.active { right: 0; }
+        .side-nav a { display: block; padding: 18px 30px; color: #444; text-decoration: none; font-weight: 600; border-bottom: 1px solid #f5f5f5; }
+        .close-nav { position: absolute; top: 20px; left: 20px; font-size: 30px; cursor: pointer; color: var(--dark-pink); }
+
+        /* ----- الواجهة الرئيسية ----- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 120px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .hero h1 { font-size: 40px; margin: 0; }
+
+        /* ----- المحتوى ----- */
+        .container { max-width: 900px; margin: -60px auto 60px; padding: 0 20px; }
+        .card { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); text-align: center; }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .about-images img {
+            width: 100%; height: 250px; object-fit: cover; border-radius: 20px;
+            transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ----- المساعد الذكي ----- */
+        .ai-assistant { position: fixed; bottom: 25px; right: 25px; z-index: 3000; }
+        .ai-btn {
+            width: 65px; height: 65px; background: var(--dark-pink);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 30px; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .chat-window {
+            position: absolute; bottom: 80px; right: 0; width: 300px; height: 400px;
+            background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none; flex-direction: column; overflow: hidden; border: 2px solid var(--dark-pink);
+        }
+
+        .chat-header { background: var(--dark-pink); color: white; padding: 12px; font-weight: bold; }
+        .chat-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+        
+        .msg { padding: 8px 12px; border-radius: 10px; max-width: 85%; }
+        .msg.bot { background: #f1f1f1; align-self: flex-start; }
+        .msg.user { background: #fff0f5; color: var(--dark-pink); align-self: flex-end; }
+
+        .chat-footer { display: flex; padding: 10px; border-top: 1px solid #eee; }
+        .chat-footer input { flex: 1; border: none; outline: none; padding: 5px; }
+        .chat-footer button { background: var(--dark-pink); color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 5px; }
+
+        footer { text-align: center; padding: 30px; color: #888; background: #fff; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+<div class="side-nav" id="sideNav">
+    <span class="close-nav" onclick="toggleNav()">&times;</span>
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="gallery.html">🖼️ المعرض</a>
+    <a href="services.html">🛠️ الخدمات</a>
+    <a href="booking.html">📅 الحجوزات</a>
+    <a href="reviews.html">⭐ التقييمات</a>
+    <a href="video.html">📹 الفيديو</a>
+    <a href="about.html">📖 من نحن</a>
+    <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<header>
+    <div class="logo">LOVING HOMES</div>
+    <div class="header-controls">
+        <button class="control-btn" onclick="speakContent()" title="قارئ الشاشة">🔊</button>
+        <button class="control-btn" onclick="changeFontSize(2)" title="تكبير">A+</button>
+        <button class="control-btn" onclick="changeFontSize(-2)" title="تصغير">A-</button>
+        <button class="control-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+        <div class="menu-trigger" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1 id="heroTitle">قصتنا مع أصدقائنا الأوفياء ❤️</h1>
+    <p id="heroSub">نحن نوفر البيئة الأكثر أماناً وحباً لكلبك</p>
+</section>
+
+<div class="container">
+    <div class="card" id="readableContent">
+        <h2 id="aboutTitle" style="color: var(--dark-pink);">من نحن؟</h2>
+        <p id="aboutText">في لوفينج هومز، نعتبر كل كلب فرداً من عائلتنا. نحن نقدم رعاية منزلية فائقة، لعب نشط، وعناية صحية ونفسية متكاملة لضمان سعادة أليفك أثناء غيابك.</p>
+        
+        <div class="about-images">
+            <img src="image/p2.avif" alt="كلب سعيد في لوفينج هومز">
+            <img src="https://images.unsplash.com/photo-1541599540903-216a46ca1df0?auto=format&fit=crop&w=500&q=80" alt="رعاية الكلاب">
+            <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="وقت اللعب">
+        </div>
+    </div>
+</div>
+
+<div class="ai-assistant">
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">مساعد لوفينج هومز الذكي ✨</div>
+        <div class="chat-body" id="chatBox">
+            <div class="msg bot">أهلاً بك! أنا مساعدك الذكي، كيف يمكنني مساعدتك اليوم؟</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="اسألني أي شيء..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">إرسال</button>
+        </div>
+    </div>
+    <div class="ai-btn" onclick="toggleChat()">🤖</div>
+</div>
+
+<footer>
+    &copy; 2026 لوفينج هومز للكلاب. جميع الحقوق محفوظة
+</footer>
+
+<script>
+    function toggleNav() {
+        document.getElementById('sideNav').classList.toggle('active');
+    }
+
+    function toggleChat() {
+        const win = document.getElementById('chatWindow');
+        win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    // 1. خاصية تكبير/تصغير الخط
+    let currentFS = 16;
+    function changeFontSize(n) {
+        currentFS += n;
+        if(currentFS >= 12 && currentFS <= 30) {
+            document.body.style.fontSize = currentFS + 'px';
+        }
+    }
+
+    // 2. قارئ الشاشة الصوتي
+    function speakContent() {
+        const text = document.getElementById('readableContent').innerText;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = (document.documentElement.lang === 'ar') ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // 3. تغيير اللغة
+    function toggleLanguage() {
+        const html = document.documentElement;
+        const btn = document.getElementById('langBtn');
+        if(html.lang === 'ar') {
+            html.lang = 'en'; html.dir = 'ltr'; btn.textContent = 'العربية';
+            document.getElementById('heroTitle').textContent = "Our Story with Furry Friends ❤️";
+            document.getElementById('aboutTitle').textContent = "About Us";
+            document.getElementById('aboutText').textContent = "At Loving Homes, we treat every dog as a family member. We provide premium home care, active play, and complete mental and physical wellness.";
+        } else {
+            html.lang = 'ar'; html.dir = 'rtl'; btn.textContent = 'English';
+            document.getElementById('heroTitle').textContent = "قصتنا مع أصدقائنا الأوفياء ❤️";
+            document.getElementById('aboutTitle').textContent = "من نحن؟";
+            document.getElementById('aboutText').textContent = "في لوفينج هومز، نعتبر كل كلب فرداً من عائلتنا. نحن نقدم رعاية منزلية فائقة، لعب نشط، وعناية صحية ونفسية متكاملة.";
+        }
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('userInput');
+        const box = document.getElementById('chatBox');
+        const text = input.value.trim();
+
+        if (text !== "") {
+            box.innerHTML += `<div class="msg user">أنت: ${text}</div>`;
+            input.value = "";
+
+            setTimeout(() => {
+                let reply = "عذراً، أنا أتعلم حالياً. هل تقصد الاستفسار عن الحجز أو الخدمات؟";
+                if(text.includes("خدمات")) reply = "نقدم خدمات الفندقة والتدريب الاحترافي! 🐾";
+                if(text.includes("حجز")) reply = "يمكنك الحجز عبر صفحة الحجوزات في القائمة. ✨";
+
+                box.innerHTML += `<div class="msg bot">المساعد: ${reply}</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 600);
+        }
+    }
+</script>
+
+</body>
+</html>
